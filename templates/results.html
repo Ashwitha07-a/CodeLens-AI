@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Results | CodeLens AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">⌘ CodeLens <span>AI</span></div>
+        <a href="/" class="nav-button">← Back to Editor</a>
+    </nav>
+
+    <main class="results-section">
+
+        <div class="section-heading">
+            <span>CODE ANALYSIS REPORT</span>
+            <h2>Your Analysis Results</h2>
+            <p id="resultSummary">Review your Python code analysis.</p>
+        </div>
+
+        <div class="quality-panel">
+            <div>
+                <span class="quality-label">CODE QUALITY SCORE</span>
+                <h2 id="qualityScore">100/100</h2>
+                <p>Based on issues detected by current checks</p>
+            </div>
+            <div class="quality-indicator">
+                <div id="qualityBar"></div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span>Total Lines</span>
+                <h2 id="totalLines">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Functions</span>
+                <h2 id="totalFunctions">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Classes</span>
+                <h2 id="totalClasses">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Imports</span>
+                <h2 id="totalImports">0</h2>
+            </div>
+
+        </div>
+
+        <div class="result-panel">
+
+            <h3>Potential Issues</h3>
+            <div id="issuesList"></div>
+
+            <h3 class="suggestion-heading">
+                Improvement Suggestions
+            </h3>
+            <div id="suggestionsList"></div>
+
+        </div>
+
+     
+<div class="ai-review-panel">
+
+    <div class="ai-review-heading">
+        <span>AI POWERED REVIEW</span>
+        <h3>Get an Intelligent Code Review</h3>
+        <p>
+            Let CodeLens AI explain your code and suggest improvements.
+        </p>
+    </div>
+
+    <button id="aiReviewButton" class="download-button"
+            onclick="getAIReview()">
+        ✨ Generate AI Review
+    </button>
+
+    <div id="aiReviewStatus"></div>
+
+    <div id="aiReviewResult" class="ai-review-result"></div>
+
+</div>   
+<div class="report-actions">
+    <button onclick="downloadReport()" class="download-button">
+        ↓ Download Analysis Report
+    </button>
+
+    <a href="/" class="primary-button back-button">
+        Analyze Another Code →
+    </a>
+</div>
+
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/results.js') }}"></script>
+
+</body>
+</html>

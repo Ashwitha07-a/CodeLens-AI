@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CodeLens AI | Code Review Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">⌘ CodeLens <span>AI</span></div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#review">Code Review</a>
+            <a href="/history" class="nav-button">Review History</a>
+        </div>
+
+        <a href="#review" class="nav-button">Get Started ↗</a>
+    </nav>
+
+    <main id="home">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="badge">
+                ✦ AI-POWERED CODE INTELLIGENCE
+            </div>
+
+            <h1>
+                Write Better Code.<br>
+                <span>Build With Confidence.</span>
+            </h1>
+
+            <p>
+                Analyze your Python code, discover potential bugs,
+                understand complex logic, and improve code quality
+                with CodeLens AI.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#review" class="primary-button">
+                    Start Code Review →
+                </a>
+
+                <a href="#features" class="secondary-button">
+                    Explore Features
+                </a>
+            </div>
+
+            <div class="hero-note">
+                Built for developers who want to write cleaner code.
+            </div>
+
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section class="features" id="features">
+
+            <div class="section-heading">
+                <span>WHAT CODELENS CAN DO</span>
+                <h2>One workspace. Smarter code.</h2>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">⌕</div>
+                    <h3>Code Analysis</h3>
+                    <p>
+                        Inspect Python code and identify common
+                        structural issues.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Bug Detection</h3>
+                    <p>
+                        Find potential errors and understand where
+                        improvements may be needed.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">✧</div>
+                    <h3>AI Explanation</h3>
+                    <p>
+                        Understand code logic through clear,
+                        beginner-friendly explanations.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">↗</div>
+                    <h3>Smart Suggestions</h3>
+                    <p>
+                        Explore cleaner approaches and code
+                        quality improvements.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CODE REVIEW WORKSPACE -->
+        <section class="review-section" id="review">
+
+            <div class="section-heading">
+                <span>YOUR WORKSPACE</span>
+                <h2>Let's inspect your code.</h2>
+                <p>
+                    Paste your Python code below to prepare it for analysis.
+                </p>
+            </div>
+
+            <div class="editor-preview">
+
+                <div class="editor-top">
+                    <span>● &nbsp; Code Editor</span>
+                    <span>PYTHON 3</span>
+                </div>
+
+                <div class="editor-toolbar">
+
+                    <span class="filename">main.py</span>
+
+                    <div class="editor-actions">
+                        <button type="button"
+                                class="small-button"
+                                onclick="loadSample()">
+                            Load Sample
+                        </button>
+
+                        <button type="button"
+                                class="small-button"
+                                onclick="clearEditor()">
+                            Clear
+                        </button>
+                    </div>
+
+                </div>
+
+                <textarea
+                    id="codeInput"
+                    spellcheck="false"
+                    placeholder="Paste your Python code here..."></textarea>
+
+                <div class="editor-footer">
+                    <span id="lineCount">Lines: 0</span>
+                    <span id="charCount">Characters: 0</span>
+                </div>
+
+                <button type="button"
+                        class="analyze-button"
+                        onclick="prepareAnalysis()">
+                    Analyze Code →
+                </button>
+
+                <p id="editorMessage" class="editor-message">
+                    Your code is ready for review.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="logo">⌘ CodeLens <span>AI</span></div>
+
+        <p>Intelligent code review. Better development.</p>
+
+        <p>© 2026 CodeLens AI</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

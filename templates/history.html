@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Review History | CodeLens AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">⌘ CodeLens <span>AI</span></div>
+        <a href="/" class="nav-button">← Back to Editor</a>
+    </nav>
+
+    <main class="results-section">
+
+        <div class="section-heading">
+            <span>YOUR ACTIVITY</span>
+            <h2>Code Review History</h2>
+            <p>View your previously analyzed Python programs.</p>
+        </div>
+
+        <div class="history-container">
+
+            {% if reviews %}
+
+                {% for review in reviews %}
+
+                    <div class="history-card">
+
+                        <div class="history-info">
+
+                            <span class="history-id">
+                                REVIEW #{{ review.id }}
+                            </span>
+
+                            <h3>
+                                Code Analysis Report
+                            </h3>
+
+                            <p>
+                                Date: {{ review.created_at }}
+                            </p>
+
+                            <p>
+                                Total Lines: {{ review.total_lines }}
+                            </p>
+
+                        </div>
+
+                        <div class="history-score">
+
+                            <span>Quality Score</span>
+
+                            <h2>
+                                {{ review.quality_score }}/100
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-history">
+                    <h3>No Review History Yet</h3>
+
+                    <p>
+                        Your previous code analyses will appear here.
+                    </p>
+
+                    <a href="/" class="primary-button">
+                        Analyze Your First Code →
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</body>
+</html>

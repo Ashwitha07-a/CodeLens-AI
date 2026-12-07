@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.env
+.env.*
+
+# Database
+*.db
+
+# IDE
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db
